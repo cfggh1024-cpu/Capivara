@@ -1,0 +1,61 @@
+-- ==========================================================
+-- LINHA REDMI: BALANÇO 50/50 (VELOCIDADE E PRECISÃO)
+-- ==========================================================
+
+local RedmiBalanco = {}
+RedmiBalanco.__index = RedmiBalanco
+
+function RedmiBalanco.new()
+    local self = setmetatable({}, RedmiBalanco)
+    
+    self.Sensi_Y = 0.50         
+    self.Sensi_X = 0.80         
+    self.Suavizacao = 0.15      
+    self.Deadzone = 1.0         
+    
+    self.mX, self.mY = 0, 0
+    
+    return self
+end
+
+function RedmiBalanco:puxada(x, y)
+    if math.abs(x) < self.Deadzone and math.abs(y) < self.Deadzone then
+        return 0, 0 
+    end
+
+    self.mX = self.mX + (x - self.mX) * self.Suavizacao
+    self.mY = self.mY + (y - self.mY) * self.Suavizacao
+
+    local finalX = self.mX * self.Sensi_X
+    local finalY = self.mY * self.Sensi_Y
+
+    local limite_head = 22.5
+    if finalY < -limite_head then
+        finalY = -limite_head
+    end
+
+    return finalX, finalY
+end
+
+local setupRedmi = RedmiBalanco.new()
+print(">>> SCRIPT 50/50 CARREGADO: REDMI OTIMIZADO <<<")
+
+config
+⚙️ CONFIGURAÇÕES DO SISTEMA (MIUI / HyperOS)
+​● DPI: 550
+● Velocidade do Cursor (Ponteiro): Máxima (Rápida)
+● Game Turbo: Resposta de Toque e Sensibilidade Contínua no Máximo
+● Atraso ao Tocar e Pressionar: Curto
+● Taxa de Atualização: Máxima (90Hz ou 120Hz, se disponível)
+● Tamanho do Buffer de Logger: Desativado
+● Escalas de Animação (as 3): 0.5x
+​🎮 SENSIBILIDADE (IN-GAME)
+​● Geral: 188
+● Ponto Vermelho (Red Dot): 150
+● Mira 2x: 175
+● Mira 4x: 160
+● Olhadinha: 100
+​🛠️ HUD E VÍDEO
+​● Tamanho do Botão de Atirar: 44%
+● Gráfico: Padrão (Evita queda de FPS na linha Redmi)
+● Alto FPS: Alto
